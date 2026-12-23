@@ -1,6 +1,8 @@
 @import 'tailwindcss';
 
 @theme {
+    --font-sans: var(--font-manrope);
+
     --color-background: #ffffff;
 
     --color-primary: #4fbf8b;
