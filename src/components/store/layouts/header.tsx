@@ -10,11 +10,13 @@ import { useState } from 'react';
 import { CartSidebar } from './cart-sidebar';
 import { GroceryAssistant } from './grocery-assistant';
 import { LuSparkles } from 'react-icons/lu';
+import { useAuthModal } from '@/store/auth-modal-store';
 
 export function Header() {
     const [isOpenMenu, setIsOpenMenu] = useState(false);
     const [isOpenSidebar, setIsOpenSidebar] = useState(false);
     const [isOpenAssistant, setIsOpenAssistant] = useState(false);
+    const { openLogin } = useAuthModal();
     return (
         <>
             <header className="relative z-40 flex item-center justify-between border-b border-border bg-white px-6 py-4 transition-all md:px-16 lg:px-14 xl:px-32">
@@ -66,7 +68,11 @@ export function Header() {
                         </span>
                     </button>
                     <div className="flex items-center gap-2">
-                        <button className="cursor-pointer rounded-full bg-primary px-6 py-2 text-sm text-white transition hover:bg-primary-hover">
+                        <button
+                            type="button"
+                            className="cursor-pointer rounded-full bg-primary px-6 py-2 text-sm text-white transition hover:bg-primary-hover"
+                            onClick={openLogin}
+                        >
                             Войти
                         </button>
                         <Avatar />
@@ -126,9 +132,13 @@ export function Header() {
                         <span>Корзина</span>
                     </button>
                     <div className="flex items-center gap-2 w-full">
-                        {/* <button className="cursor-pointer rounded-full w-full bg-primary px-6 py-2 text-sm text-white transition hover:bg-primary-hover">
-                        Войти
-                    </button> */}
+                        <button
+                            className="cursor-pointer rounded-full w-full bg-primary px-6 py-2 text-sm text-white transition hover:bg-primary-hover"
+                            onClick={openLogin}
+                            type="button"
+                        >
+                            Войти
+                        </button>
                         <Avatar mobile />
                     </div>
                 </div>
