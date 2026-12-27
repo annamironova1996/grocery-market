@@ -1,4 +1,4 @@
-import { navigationLinks } from '@/constants/navigation-links';
+import { navigationLinksShop } from '@/constants/navigation-links';
 import Link from 'next/link';
 import {
     FiArrowRight,
@@ -63,14 +63,14 @@ export function Footer() {
                             Навигация
                         </h3>
                         <ul className="space-y-3 text-sm text-text/70">
-                            {navigationLinks.map((item) => (
-                                <li key={item.href}>
+                            {navigationLinksShop.map((navigation) => (
+                                <li key={navigation.href}>
                                     <Link
-                                        href={item.href}
+                                        href={navigation.href}
                                         className="group inline-flex items-center gap-2 transition-colors hover:text-primary"
                                     >
                                         <span className="h-1 w-1 rounded-full bg-primary/40 transition-all group-hover:w-2.5 group-hover:bg-primary" />
-                                        {item.name}
+                                        {navigation.name}
                                     </Link>
                                 </li>
                             ))}
