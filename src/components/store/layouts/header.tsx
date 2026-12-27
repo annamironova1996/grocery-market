@@ -1,6 +1,6 @@
 'use client';
 
-import { navigationLinks } from '@/constants/navigation-links';
+import { navigationLinksShop } from '@/constants/navigation-links';
 import Link from 'next/link';
 import { FaSearch } from 'react-icons/fa';
 import { FiPackage } from 'react-icons/fi';
@@ -31,7 +31,7 @@ export function Header() {
                 <div className="hidden sm:flex items-center gap-4 md:gap-8">
                     <nav>
                         <ul className="flex items-center gap-6 md:gap-8">
-                            {navigationLinks.map((navigation) => (
+                            {navigationLinksShop.map((navigation) => (
                                 <li key={navigation.href}>
                                     <Link
                                         href={navigation.href}
@@ -96,7 +96,7 @@ export function Header() {
                 >
                     <nav>
                         <ul className="flex flex-col gap-4">
-                            {navigationLinks.map((navigation) => (
+                            {navigationLinksShop.map((navigation) => (
                                 <li key={navigation.href}>
                                     <Link
                                         href={navigation.href}
