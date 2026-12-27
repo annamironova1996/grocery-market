@@ -7,9 +7,11 @@ import { FiPackage } from 'react-icons/fi';
 import { IoCartOutline } from 'react-icons/io5';
 import { Avatar } from '../ui/avatar';
 import { useState } from 'react';
+import { CartSidebar } from './cart-sidebar';
 
 export function Header() {
     const [isOpenMenu, setIsOpenMenu] = useState(false);
+    const [isOpenSidebar, setIsOpenSidebar] = useState(false);
     return (
         <header className="relative z-40 flex item-center justify-between border-b border-border bg-white px-6 py-4 transition-all md:px-16 lg:px-14 xl:px-32">
             <Link href="/" className="flex items-center gap-2">
@@ -46,7 +48,11 @@ export function Header() {
                         size={14}
                     />
                 </div>
-                <button type="button" className="relative cursor-pointer">
+                <button
+                    type="button"
+                    className="relative cursor-pointer"
+                    onClick={() => setIsOpenSidebar(true)}
+                >
                     <IoCartOutline className="text-muted transition hover-text-primary" size={24} />
                     <span className="absolute -right-2 -top-1 flex h-4.5 w-4.5 items-center justify-center rounded-full bg-primary text-[10px] text-white">
                         2
@@ -100,6 +106,7 @@ export function Header() {
                 <button
                     onClick={() => {
                         setIsOpenMenu(false);
+                        setIsOpenSidebar(true);
                     }}
                     className="flex w-full cursor-pointer items-center gap-3 text-left transition hover:text-primary"
                 >
@@ -118,6 +125,7 @@ export function Header() {
                     <Avatar mobile />
                 </div>
             </div>
+            <CartSidebar open={isOpenSidebar} onClose={() => setIsOpenSidebar(false)} />
         </header>
     );
 }
