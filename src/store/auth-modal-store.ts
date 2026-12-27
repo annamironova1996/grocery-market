@@ -13,7 +13,7 @@ type AuthModalStore = {
 
 export const useAuthModal = create<AuthModalStore>((set) => ({
     isLoginOpen: false,
-    isRegisterOpen: true,
+    isRegisterOpen: false,
 
     openLogin: () =>
         set({
